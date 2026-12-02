@@ -13,7 +13,7 @@ CodeLens AI is a full-stack **MERN** developer productivity web application powe
   - **Generate Unit Tests:** Produces runnable unit test suites (**Jest**, **JUnit 5**, **PyTest**, **GoogleTest**) alongside structured test-case summary tables.
 - **Multi-Language Support:** Built-in sample snippets and tailored prompts for **JavaScript**, **Java**, **Python**, and **C++**.
 - **Persistent Review History:** Saves every code review to **MongoDB** (`GET /ai/history`) with one-click reload into the workspace and individual record deletion (`DELETE /ai/history/:id`).
-- **Modern Dark-Mode Split-Pane UI:** Responsive two-column workspace with syntax-styled code blocks, one-click report copy, and slide-over history drawer.
+- **Modern Dark-Mode Split-Pane UI:** Responsive two-column workspace with styled code blocks, one-click report copy, and slide-over history drawer.
 
 ---
 
@@ -50,3 +50,64 @@ codelens-ai/
     │   ├── App.css                # Dark-mode theme & responsive layout styling
     │   └── main.jsx
     └── package.json
+```
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/ai/get-review` | Accepts `{ code, language, mode }`, generates AI analysis via Gemini, and saves to MongoDB |
+| `GET` | `/ai/history` | Retrieves past code review sessions sorted by most recent |
+| `DELETE` | `/ai/history/:id` | Deletes a specific review entry from MongoDB |
+
+---
+
+## Local Setup & Installation
+
+### Prerequisites
+- **Node.js** (v18 or higher)
+- **MongoDB** running locally (`mongodb://127.0.0.1:27017`) or a MongoDB Atlas URI
+- **Google Gemini API Key** from [Google AI Studio](https://aistudio.google.com/apikey)
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/swapnaja2134/codelens-ai.git](https://github.com/swapnaja2134/codelens-ai.git)
+cd codelens-ai
+```
+
+### 2. Backend Setup
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside `backend/`:
+```env
+PORT=3002
+GEMINI_API_KEY=your_gemini_api_key_here
+MONGO_URI=mongodb://127.0.0.1:27017/ai_code_corrector
+```
+
+Start the backend server:
+```bash
+npm start
+```
+
+### 3. Frontend Setup
+Open a new terminal in `frontend/`:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+---
+
+## Author
+
+**Swapnaja Khemkar**
+- GitHub: [@swapnaja2134](https://github.com/swapnaja2134)
